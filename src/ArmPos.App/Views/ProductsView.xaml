@@ -1,0 +1,25 @@
+<UserControl x:Class="ArmPos.App.Views.ProductsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" MinWidth="800" MinHeight="600">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8">
+      <Button Content="New" Margin="0,0,8,0" Command="{Binding NewCmd}"/>
+      <Button Content="Import CSV" Margin="0,0,8,0"/>
+      <Button Content="Export CSV"/>
+      <TextBox Width="240" Margin="16,0,0,0" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"/>
+      <Button Content="Search" Margin="8,0,0,0" Command="{Binding RefreshCmd}"/>
+    </StackPanel>
+    <DataGrid ItemsSource="{Binding Items}" AutoGenerateColumns="False" Margin="8" IsReadOnly="False">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="SKU" Binding="{Binding Code, Mode=TwoWay}"/>
+        <DataGridTextColumn Header="Name" Binding="{Binding Name, Mode=TwoWay}"/>
+        <DataGridTextColumn Header="HS Code" Binding="{Binding HSCode, Mode=TwoWay}"/>
+        <DataGridComboBoxColumn Header="UOM" SelectedItemBinding="{Binding UOM, Mode=TwoWay}" ItemsSource="{Binding Uoms}"/>
+        <DataGridTextColumn Header="Price" Binding="{Binding Price, Mode=TwoWay}"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>

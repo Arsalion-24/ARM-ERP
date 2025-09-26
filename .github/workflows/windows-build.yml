@@ -1,0 +1,32 @@
+name: Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        working-directory: src
+        run: dotnet restore ArmPos.sln
+      - name: Run EF Core migrations (optional)
+        if: ${{ false }}
+        shell: pwsh
+        run: ./build/windows/migrations.ps1 -Name init
+      - name: Publish WPF App
+        working-directory: src
+        run: dotnet publish ArmPos.App/ArmPos.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishTrimmed=false -o ../dist/ArmERP
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArmERP-win64
+          path: dist/ArmERP

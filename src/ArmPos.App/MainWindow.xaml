@@ -1,0 +1,65 @@
+<materialDesign:MaterialWindow x:Class="ArmPos.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:views="clr-namespace:ArmPos.App.Views"
+        Background="{StaticResource AppBackgroundBrush}"
+        Title="ARM ERP" Height="768" Width="1366"
+        WindowStartupLocation="CenterScreen">
+  <materialDesign:DrawerHost>
+    <materialDesign:DrawerHost.LeftDrawerContent>
+      <Border Style="{StaticResource GlassCard}" Width="260">
+        <StackPanel Background="Transparent">
+        <TextBlock Text="ARM ERP" Foreground="{StaticResource TextPrimary}" FontSize="24" FontWeight="Bold" Margin="16,24,16,8"/>
+        <Separator Margin="16"/>
+        <ListBox x:Name="NavList" BorderThickness="0" Background="Transparent" Foreground="{StaticResource TextPrimary}"
+                 SelectionChanged="NavList_SelectionChanged">
+          <ListBoxItem Content="Dashboard" Tag="Dashboard"/>
+          <ListBoxItem Content="Sales" Tag="Sales"/>
+          <ListBoxItem Content="Purchases" Tag="Purchases"/>
+          <ListBoxItem Content="Inventory" Tag="Inventory"/>
+          <ListBoxItem Content="Customers" Tag="Customers"/>
+          <ListBoxItem Content="Vendors" Tag="Vendors"/>
+          <ListBoxItem Content="Finance" Tag="Finance"/>
+          <ListBoxItem Content="Returns" Tag="Returns"/>
+          <ListBoxItem Content="Accounting" Tag="Accounting"/>
+          <ListBoxItem Content="Reports" Tag="Reports"/>
+          <ListBoxItem Content="Admin" Tag="Admin"/>
+          <ListBoxItem Content="Settings" Tag="Settings"/>
+        </ListBox>
+        </StackPanel>
+      </Border>
+    </materialDesign:DrawerHost.LeftDrawerContent>
+
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <!-- Top AppBar -->
+      <Border Style="{StaticResource GlassCard}" Margin="12,12,12,8">
+        <DockPanel Background="Transparent">
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="8">
+          <TextBlock Text="Sandbox" Foreground="{StaticResource InfoBrush}" Margin="0,0,16,0"/>
+          <TextBlock Text="Branch: Main" Foreground="{StaticResource TextSecondary}"/>
+        </StackPanel>
+        <TextBlock Text="Dashboard" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="16"/>
+      </DockPanel>
+
+      <!-- Content -->
+      <ContentControl x:Name="ContentRegion" Grid.Row="1"/>
+
+      <!-- Status ribbon -->
+      <Border Grid.Row="2" Style="{StaticResource GlassCard}" Margin="12,8,12,12">
+        <DockPanel Background="Transparent">
+        <StackPanel Orientation="Horizontal" Margin="8">
+          <Border Background="{StaticResource SuccessBrush}" CornerRadius="4" Padding="8" Margin="0,4,8,4"><TextBlock Text="Central: Online" Foreground="White"/></Border>
+          <Border Background="{StaticResource SuccessBrush}" CornerRadius="4" Padding="8" Margin="0,4,8,4"><TextBlock Text="FBR: Online" Foreground="White"/></Border>
+          <Border Background="{StaticResource InfoBrush}" CornerRadius="4" Padding="8" Margin="0,4,8,4"><TextBlock Text="Outbox: 0" Foreground="White"/></Border>
+        </StackPanel>
+      </DockPanel>
+    </Grid>
+  </materialDesign:DrawerHost>
+</materialDesign:MaterialWindow>

@@ -1,0 +1,71 @@
+<UserControl x:Class="ArmPos.App.InvoicePageNS.InvoicePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ArmPos.App.InvoicePageNS"
+             MinWidth="800" MinHeight="600">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8" VerticalAlignment="Top">
+      <StackPanel Orientation="Horizontal" Margin="0,0,16,0" VerticalAlignment="Center" Spacing="12">
+        <TextBlock Text="Main:" Margin="0,0,6,0"/>
+        <TextBlock x:Name="MainStatusText" Text="Checking..." Foreground="Gray"/>
+        <TextBlock Text="FBR:" Margin="12,0,6,0"/>
+        <TextBlock x:Name="FbrStatusText" Text="Checking..." Foreground="Gray"/>
+        <TextBlock Text="API:" Margin="12,0,6,0"/>
+        <TextBlock x:Name="ApiStatusText" Text="Checking..." Foreground="Gray"/>
+      </StackPanel>
+      <StackPanel Orientation="Vertical" Margin="0,0,16,0">
+        <TextBlock Text="Buyer Name"/>
+        <TextBox x:Name="BuyerName" Width="200"/>
+      </StackPanel>
+      <StackPanel Orientation="Vertical" Margin="0,0,16,0">
+        <TextBlock Text="Buyer NTN/CNIC"/>
+        <TextBox x:Name="BuyerNTN" Width="160"/>
+      </StackPanel>
+      <StackPanel Orientation="Vertical" Margin="0,0,16,0">
+        <TextBlock Text="Buyer Province"/>
+        <ComboBox x:Name="BuyerProvinceCombo" Width="180" ItemsSource="{Binding Provinces}"/>
+      </StackPanel>
+      <StackPanel Orientation="Vertical" Margin="0,0,16,0">
+        <TextBlock Text="Buyer Address"/>
+        <TextBox x:Name="BuyerAddress" Width="240"/>
+      </StackPanel>
+      <StackPanel Orientation="Vertical" Margin="0,0,16,0">
+        <TextBlock Text="Buyer Reg."/>
+        <ComboBox x:Name="BuyerReg" Width="140">
+          <ComboBoxItem Content="Registered"/>
+          <ComboBoxItem Content="Unregistered"/>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Orientation="Vertical" Margin="0,0,16,0">
+        <TextBlock Text="Scenario (Sandbox)"/>
+        <StackPanel Orientation="Horizontal">
+          <TextBox x:Name="ScenarioIdBox" Width="120"/>
+          <Button Content="Presets" Margin="8,0,0,0" Click="Presets_Click"/>
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+
+    <DataGrid x:Name="ItemsGrid" AutoGenerateColumns="False" Margin="8" CanUserAddRows="True">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="#" Binding="{Binding Index}" Width="40"/>
+        <DataGridTextColumn Header="HS Code" Binding="{Binding HSCode, Mode=TwoWay}" Width="120"/>
+        <DataGridTextColumn Header="Description" Binding="{Binding ProductDescription, Mode=TwoWay}" Width="240"/>
+        <DataGridComboBoxColumn Header="UOM" SelectedItemBinding="{Binding UOM, Mode=TwoWay}" ItemsSource="{Binding DataContext.Uoms, RelativeSource={RelativeSource AncestorType=UserControl}}" Width="120"/>
+        <DataGridTextColumn Header="Rate" Binding="{Binding Rate, Mode=TwoWay}" Width="100"/>
+        <DataGridTextColumn Header="Qty" Binding="{Binding Quantity, Mode=TwoWay}" Width="80"/>
+        <DataGridTextColumn Header="Value Excl. ST" Binding="{Binding ValueSalesExcludingST, Mode=TwoWay}" Width="140"/>
+        <DataGridTextColumn Header="ST" Binding="{Binding SalesTaxApplicable, Mode=TwoWay}" Width="100"/>
+        <DataGridTextColumn Header="Total" Binding="{Binding TotalValues, Mode=TwoWay}" Width="100"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="8" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="Save" Width="120" Click="Save_Click"/>
+      <Button Content="Save &amp; Submit" Width="140" Click="Submit_Click"/>
+      <Separator Width="12"/>
+      <Button Content="Print Normal" Width="120" Click="PrintNormal_Click"/>
+      <Button Content="Print FBR" Width="120" Click="PrintFbr_Click"/>
+      <Button Content="Print Both" Width="120" Click="PrintBoth_Click"/>
+    </StackPanel>
+  </DockPanel>
+</UserControl>

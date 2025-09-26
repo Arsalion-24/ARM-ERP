@@ -1,0 +1,27 @@
+<Page x:Class="ArmPos.App.Setup.Steps.ProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel Margin="24">
+    <TextBlock FontSize="20" Text="Client Profile"/>
+    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+      <TextBlock Text="Business Name" Width="140"/>
+      <TextBox Name="BusinessName" Width="420"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+      <TextBlock Text="NTN/CNIC" Width="140"/>
+      <TextBox Name="NTN" Width="420"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+      <TextBlock Text="Province" Width="140"/>
+      <TextBox Name="Province" Width="420"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+      <TextBlock Text="Address" Width="140"/>
+      <TextBox Name="Address" Width="420"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+      <TextBlock Text="Logo Path" Width="140"/>
+      <TextBox Name="LogoPath" Width="420"/>
+    </StackPanel>
+  </StackPanel>
+</Page>

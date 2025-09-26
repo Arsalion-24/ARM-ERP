@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Sample Receipt 58mm</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Inter,Arial,Helvetica,sans-serif;color:#111;margin:0}
+.paper{width:58mm;margin:0 auto;padding:2mm}
+.header{text-align:center;border-bottom:1px dashed #999;padding-bottom:2mm}
+.client-logo{width:30mm;height:12mm;object-fit:contain;background:#f4f4f4;border:1px solid #ddd;margin:0 auto 2mm}
+.title{font-weight:800}
+.meta{font-size:8.5pt;color:#333}
+.shop{font-size:8.5pt;text-align:center;margin-top:2mm}
+.items{width:100%;border-collapse:collapse;font-size:8.5pt;margin-top:2mm}
+.items th,.items td{padding:2px 0}
+.items thead th{border-bottom:1px dashed #999;text-align:left}
+.right{text-align:right}
+.qr{width:1in;height:1in;border:2px solid #111;margin:2mm auto 1mm;display:flex;align-items:center;justify-content:center;font-weight:700}
+.totals{margin-top:2mm;border-top:1px dashed #999;padding-top:2mm;font-size:8.5pt}
+.row{display:flex;justify-content:space-between;margin:1px 0}
+.grand{font-weight:800}
+.footer{text-align:center;font-size:8pt;color:#444;border-top:1px dashed #999;margin-top:2mm;padding-top:2mm}
+.di-logo{width:20mm;height:auto;margin:1mm auto 0;display:block}
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="header">
+    <img src="file:///project/workspace/invoices/assets/client-logo.png" alt="Client" class="client-logo">
+    <div class="title">Sales Tax Invoice</div>
+    <div class="meta">#SI-2025-0001 • 2025-09-24 • Sandbox</div>
+    <div class="shop">ARM Distributors — Karachi</div>
+  </div>
+
+  <table class="items">
+    <thead>
+      <tr>
+        <th style="width:6mm">#</th>
+        <th>Item</th>
+        <th style="width:16mm" class="right">Qty</th>
+        <th style="width:18mm" class="right">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Product Desc (HS 0101.2100, 18%)</td>
+        <td class="right">1.0000</td>
+        <td class="right">1180.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div class="row"><div>Subtotal</div><div>1000.00</div></div>
+    <div class="row"><div>Sales Tax</div><div>180.00</div></div>
+    <div class="row"><div>ST Withheld</div><div>0.00</div></div>
+    <div class="row"><div>FED</div><div>0.00</div></div>
+    <div class="row grand"><div>Grand Total</div><div>1180.00</div></div>
+  </div>
+
+  <div class="qr">QR</div>
+  <img src="file:///project/workspace/invoices/assets/fbr-di-logo.png" class="di-logo" alt="FBR DI">
+
+  <div class="footer">Thank you</div>
+</div>
+</body>
+</html>

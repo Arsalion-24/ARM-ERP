@@ -1,0 +1,67 @@
+<Page x:Class="ArmPos.App.Setup.Steps.TestAllPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Test All">
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <TextBlock Text="Final Preflight — Test All" FontSize="22" FontWeight="Bold" Margin="0,0,0,12"/>
+    <UniformGrid Grid.Row="1" Columns="2" Rows="4" Margin="0,0,0,12">
+      <Border Padding="12" Margin="6" CornerRadius="10" Background="#1AFFFFFF">
+        <StackPanel>
+          <TextBlock Text="Central API" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding StatusCentral}" Foreground="{Binding BrushCentral}"/>
+        </StackPanel>
+      </Border>
+      <Border Padding="12" Margin="6" CornerRadius="10" Background="#1AFFFFFF">
+        <StackPanel>
+          <TextBlock Text="FBR" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding StatusFbr}" Foreground="{Binding BrushFbr}"/>
+        </StackPanel>
+      </Border>
+      <Border Padding="12" Margin="6" CornerRadius="10" Background="#1AFFFFFF">
+        <StackPanel>
+          <TextBlock Text="Hub" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding StatusHub}" Foreground="{Binding BrushHub}"/>
+        </StackPanel>
+      </Border>
+      <Border Padding="12" Margin="6" CornerRadius="10" Background="#1AFFFFFF">
+        <StackPanel>
+          <TextBlock Text="Main Relay" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding StatusMain}" Foreground="{Binding BrushMain}"/>
+        </StackPanel>
+      </Border>
+      <Border Padding="12" Margin="6" CornerRadius="10" Background="#1AFFFFFF">
+        <StackPanel>
+          <TextBlock Text="DI API" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding StatusDiApi}" Foreground="{Binding BrushDiApi}"/>
+        </StackPanel>
+      </Border>
+      <Border Padding="12" Margin="6" CornerRadius="10" Background="#1AFFFFFF">
+        <StackPanel>
+          <TextBlock Text="Printers" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding StatusPrinters}" Foreground="{Binding BrushPrinters}"/>
+        </StackPanel>
+      </Border>
+      <Border Padding="12" Margin="6" CornerRadius="10" Background="#1AFFFFFF">
+        <StackPanel>
+          <TextBlock Text="Profile" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding StatusProfile}" Foreground="{Binding BrushProfile}"/>
+        </StackPanel>
+      </Border>
+      <Border Padding="12" Margin="6" CornerRadius="10" Background="#1AFFFFFF">
+        <StackPanel>
+          <TextBlock Text="Relay Key" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding StatusRelayKey}" Foreground="{Binding BrushRelayKey}"/>
+        </StackPanel>
+      </Border>
+    </UniformGrid>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="Run Tests" Width="120" Height="36" Margin="8" Click="RunTests_Click"/>
+      <TextBlock VerticalAlignment="Center" Margin="8,0,0,0" Text="{Binding LastRun}"/>
+    </StackPanel>
+  </Grid>
+</Page>

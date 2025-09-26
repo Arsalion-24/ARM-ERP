@@ -1,0 +1,53 @@
+<UserControl x:Class="ArmPos.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="http://livecharts.com"
+             xmlns:lvcwpf="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             MinWidth="800" MinHeight="600">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <StackPanel Orientation="Horizontal" Margin="16" >
+      <Border Background="{StaticResource AccentPrimaryBrush}" CornerRadius="8" Padding="16" Margin="0,0,16,0">
+        <StackPanel>
+          <TextBlock Text="Today Sales" Foreground="White" FontSize="12"/>
+          <TextBlock x:Name="TodaySales" Text="0" Foreground="White" FontSize="24" FontWeight="Bold"/>
+        </StackPanel>
+      </Border>
+      <Border Background="{StaticResource AccentSecondaryBrush}" CornerRadius="8" Padding="16" Margin="0,0,16,0">
+        <StackPanel>
+          <TextBlock Text="FBR Success %" Foreground="White" FontSize="12"/>
+          <TextBlock x:Name="FbrSuccess" Text="0%" Foreground="White" FontSize="24" FontWeight="Bold"/>
+        </StackPanel>
+      </Border>
+      <Border Background="{StaticResource SuccessBrush}" CornerRadius="8" Padding="16">
+        <StackPanel>
+          <TextBlock Text="Outbox" Foreground="White" FontSize="12"/>
+          <TextBlock x:Name="OutboxCount" Text="0" Foreground="White" FontSize="24" FontWeight="Bold"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+
+    <Grid Grid.Row="1" Margin="16">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Border Background="{StaticResource SurfaceCard}" CornerRadius="8" Padding="16" Margin="0,0,16,0">
+        <StackPanel>
+          <TextBlock Foreground="{StaticResource TextPrimary}" Text="Sales Trend"/>
+          <lvcwpf:CartesianChart x:Name="SalesChart" Height="300"/>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Background="{StaticResource SurfaceCard}" CornerRadius="8" Padding="16">
+        <StackPanel>
+          <TextBlock Foreground="{StaticResource TextPrimary}" Text="Tax Breakdown"/>
+          <lvcwpf:PieChart x:Name="TaxChart" Height="300"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

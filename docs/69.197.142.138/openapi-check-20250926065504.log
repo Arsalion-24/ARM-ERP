@@ -1,0 +1,10 @@
+fbr_validate=True
+fbr_status=True
+fbr_cancel=True
+stats=True
+--- excerpt ---
+n":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/fbr/validate":{"post":{"summary":"Fbr Validate","operationId":"fbr_validate_fbr_validate_post","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{}}}}}}},"/fbr/status/{iid}":{"get":{"summary":
+--- excerpt ---
+validate_post","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{}}}}}}},"/fbr/status/{iid}":{"get":{"summary":"Fbr Status","operationId":"fbr_status_fbr_status__iid__get","parameters":[{"name":"iid","in":"path","required":true,"schema":{"type":"integer","title":"Iid"}}],"responses":{"200":{"description":"Succes
+--- excerpt ---
+n":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/fbr/cancel":{"post":{"summary":"Fbr Cancel","operationId":"fbr_cancel_fbr_cancel_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/_CancelReq"}}},"required":true},"responses":{"200":{"description":

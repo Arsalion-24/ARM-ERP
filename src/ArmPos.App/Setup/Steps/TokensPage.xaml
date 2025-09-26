@@ -1,0 +1,22 @@
+<Page x:Class="ArmPos.App.Setup.Steps.TokensPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <TextBlock FontSize="20" Text="FBR Tokens"/>
+    <StackPanel Grid.Row="1" Margin="0,16,0,0">
+      <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+        <TextBlock Text="Sandbox Token" Width="140"/>
+        <PasswordBox Name="SandboxToken" Width="420"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+        <TextBlock Text="Production Token" Width="140"/>
+        <PasswordBox Name="ProdToken" Width="420"/>
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</Page>

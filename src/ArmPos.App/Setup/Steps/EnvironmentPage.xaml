@@ -1,0 +1,11 @@
+<Page x:Class="ArmPos.App.Setup.Steps.EnvironmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel Margin="24" >
+    <TextBlock FontSize="20" Text="Environment"/>
+    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+      <RadioButton Name="Sandbox" Content="Sandbox" GroupName="env" IsChecked="True" Margin="0,0,16,0"/>
+      <RadioButton Name="Production" Content="Production" GroupName="env"/>
+    </StackPanel>
+  </StackPanel>
+</Page>

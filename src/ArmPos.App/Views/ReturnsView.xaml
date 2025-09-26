@@ -1,0 +1,86 @@
+<UserControl x:Class="ArmPos.App.Views.ReturnsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="1000" MinHeight="700">
+  <Grid Margin="12">
+    <TabControl>
+      <TabItem Header="Sales Return">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <Border Style="{StaticResource GlassCard}" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" Margin="8">
+              <TextBlock Text="Customer:" VerticalAlignment="Center" Foreground="{StaticResource TextPrimary}"/>
+              <ComboBox Width="300" Margin="8,0,0,0" ItemsSource="{Binding Customers}" SelectedItem="{Binding SelectedCustomer}" DisplayMemberPath="Name"/>
+              <TextBlock Text="Date:" Margin="16,0,6,0" VerticalAlignment="Center" Foreground="{StaticResource TextPrimary}"/>
+              <DatePicker SelectedDate="{Binding SalesReturnDate}"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource GlassCard}" Grid.Row="1">
+            <DataGrid x:Name="SalesReturnGrid" ItemsSource="{Binding SalesReturnItems}" AutoGenerateColumns="False" IsReadOnly="False" Margin="4">
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Product">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <ComboBox ItemsSource="{Binding DataContext.Products, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectedValuePath="Id" DisplayMemberPath="Name" SelectedValue="{Binding ProductId, Mode=TwoWay}" Width="280"/>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Qty" Binding="{Binding Quantity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                <DataGridTextColumn Header="Price" Binding="{Binding Price, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                <DataGridTextColumn Header="Tax" Binding="{Binding Tax, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+              </DataGrid.Columns>
+            </DataGrid>
+          </Border>
+          <Border Style="{StaticResource GlassCard}" Grid.Row="2" Margin="0,8,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="8">
+              <Button Content="Add Row" Style="{StaticResource AccentButton}" Command="{Binding AddSalesReturnRowCmd}"/>
+              <Button Content="Save Sales Return" Margin="8,0,0,0" Style="{StaticResource AccentButton}" Command="{Binding SaveSalesReturnCmd}"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Purchase Return">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <Border Style="{StaticResource GlassCard}" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" Margin="8">
+              <TextBlock Text="Vendor:" VerticalAlignment="Center" Foreground="{StaticResource TextPrimary}"/>
+              <ComboBox Width="300" Margin="8,0,0,0" ItemsSource="{Binding Vendors}" SelectedItem="{Binding SelectedVendor}" DisplayMemberPath="Name"/>
+              <TextBlock Text="Date:" Margin="16,0,6,0" VerticalAlignment="Center" Foreground="{StaticResource TextPrimary}"/>
+              <DatePicker SelectedDate="{Binding PurchaseReturnDate}"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource GlassCard}" Grid.Row="1">
+            <DataGrid x:Name="PurchaseReturnGrid" ItemsSource="{Binding PurchaseReturnItems}" AutoGenerateColumns="False" IsReadOnly="False" Margin="4">
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Product">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <ComboBox ItemsSource="{Binding DataContext.Products, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectedValuePath="Id" DisplayMemberPath="Name" SelectedValue="{Binding ProductId, Mode=TwoWay}" Width="280"/>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Qty" Binding="{Binding Quantity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                <DataGridTextColumn Header="Cost" Binding="{Binding Cost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+              </DataGrid.Columns>
+            </DataGrid>
+          </Border>
+          <Border Style="{StaticResource GlassCard}" Grid.Row="2" Margin="0,8,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="8">
+              <Button Content="Add Row" Style="{StaticResource AccentButton}" Command="{Binding AddPurchaseReturnRowCmd}"/>
+              <Button Content="Save Purchase Return" Margin="8,0,0,0" Style="{StaticResource AccentButton}" Command="{Binding SavePurchaseReturnCmd}"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

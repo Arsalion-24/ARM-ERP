@@ -1,0 +1,70 @@
+<UserControl x:Class="ArmPos.App.Views.PurchasesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" MinWidth="1000" MinHeight="700">
+  <Grid Margin="12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <Border Style="{StaticResource GlassCard}" Grid.Row="0" Margin="0,0,0,8">
+      <DockPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Margin="8">
+          <TextBlock Text="Vendor:" VerticalAlignment="Center" Foreground="{StaticResource TextPrimary}" Margin="0,0,6,0"/>
+          <ComboBox Width="260" ItemsSource="{Binding Vendors}" SelectedItem="{Binding SelectedVendor}" DisplayMemberPath="Name"/>
+          <TextBlock Text="Date:" Margin="16,0,6,0" VerticalAlignment="Center" Foreground="{StaticResource TextPrimary}"/>
+          <DatePicker SelectedDate="{Binding Date}"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="8">
+          <Button Content="Add Row" Style="{StaticResource AccentButton}" Margin="0,0,8,0" Command="{Binding AddRowCmd}"/>
+          <Button Content="Save" Style="{StaticResource AccentButton}" Command="{Binding SaveCmd}"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Border Style="{StaticResource GlassCard}" Grid.Row="1">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="8">
+          <TextBox Width="300" Text="{Binding SearchProduct, UpdateSourceTrigger=PropertyChanged}"/>
+          <Button Content="Search Product" Margin="8,0,0,0" Style="{StaticResource AccentButton}" Command="{Binding RefreshProductsCmd}"/>
+        </StackPanel>
+        <DataGrid x:Name="ItemsGrid" Grid.Row="1" ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="False" Margin="4">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Header="Product">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <ComboBox ItemsSource="{Binding DataContext.Products, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectedValuePath="Id" DisplayMemberPath="Name" SelectedValue="{Binding ProductId, Mode=TwoWay}" Width="280"/>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn Header="Qty" Binding="{Binding Quantity, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+            <DataGridTextColumn Header="Cost" Binding="{Binding Cost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+            <DataGridTextColumn Header="Line Total" Binding="{Binding LineTotal}" IsReadOnly="True" Width="140"/>
+            <DataGridTemplateColumn Header="Actions" Width="120">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <Button Content="Remove" Command="{Binding DataContext.RemoveRowCmd, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+    </Border>
+
+    <Border Style="{StaticResource GlassCard}" Grid.Row="2" Margin="0,8,0,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="8">
+        <TextBlock Text="Total:" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+        <TextBlock Text="{Binding Total}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

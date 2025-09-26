@@ -1,0 +1,146 @@
+{
+  "host": "69.197.142.138",
+  "port": 22,
+  "username": "administrator",
+  "timestamp": 1758818931,
+  "system": {
+    "hostname": "tax",
+    "uname": "Linux tax 5.15.0-88-generic #98-Ubuntu SMP Mon Oct 2 15:18:56 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux",
+    "cat": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy",
+    "uptime": "up 2 days, 23 hours, 15 minutes",
+    "whoami": "administrator",
+    "id": "uid=1000(administrator) gid=1000(administrator) groups=1000(administrator),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),110(lxd)"
+  },
+  "nginx": {
+    "installed": true,
+    "version": "nginx version: nginx/1.18.0 (Ubuntu)",
+    "detailed_version": "nginx version: nginx/1.18.0 (Ubuntu)\nbuilt with OpenSSL 3.0.2 15 Mar 2022\nTLS SNI support enabled\nconfigure arguments: --with-cc-opt='-g -O2 -ffile-prefix-map=/build/nginx-aSXKE0/nginx-1.18.0=. -flto=auto -ffat-lto-objects -flto=auto -ffat-lto-objects -fstack-protector-strong -Wformat -Werror=format-security -fPIC -Wdate-time -D_FORTIFY_SOURCE=2' --with-ld-opt='-Wl,-Bsymbolic-functions -flto=auto -ffat-lto-objects -flto=auto -Wl,-z,relro -Wl,-z,now -fPIC' --prefix=/usr/share/nginx --conf-path=/etc/nginx/nginx.conf --http-log-path=/var/log/nginx/access.log --error-log-path=/var/log/nginx/error.log --lock-path=/var/lock/nginx.lock --pid-path=/run/nginx.pid --modules-path=/usr/lib/nginx/modules --http-client-body-temp-path=/var/lib/nginx/body --http-fastcgi-temp-path=/var/lib/nginx/fastcgi --http-proxy-temp-path=/var/lib/nginx/proxy --http-scgi-temp-path=/var/lib/nginx/scgi --http-uwsgi-temp-path=/var/lib/nginx/uwsgi --with-compat --with-debug --with-pcre-jit --with-http_ssl_module --with-http_stub_status_module --with-http_realip_module --with-http_auth_request_module --with-http_v2_module --with-http_dav_module --with-http_slice_module --with-threads --add-dynamic-module=/build/nginx-aSXKE0/nginx-1.18.0/debian/modules/http-geoip2 --with-http_addition_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_sub_module",
+    "config_dump": null,
+    "parsed": null,
+    "files_downloaded": true
+  },
+  "processes": {
+    "matches": "www-data 1172034  0.2  2.0 260324 82556 ?        Ssl  13:17   1:22 /opt/arm-di/api/venv/bin/python3 /opt/arm-di/api/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8081\nroot     1173037  0.0  0.1  55336  5828 ?        Ss   13:20   0:00 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;\nwww-data 1176898  0.2  1.8 258624 73932 ?        Ssl  16:28   0:38 /opt/arm-cp/.venv/bin/python3 /opt/arm-cp/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8088\nwww-data 1181329  0.2  1.8 185152 74660 ?        Ssl  19:21   0:18 /opt/arm-hub/.venv/bin/python3 /opt/arm-hub/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 6100\nwww-data 1182578  0.0  0.1  56020  5660 ?        S    20:16   0:00 nginx: worker process\nwww-data 1182579  0.0  0.1  56020  5660 ?        S    20:16   0:00 nginx: worker process",
+    "ss_raw": "udp UNCONN 0      0          127.0.0.1:323   0.0.0.0:*                                   \nudp UNCONN 0      0            0.0.0.0:5353  0.0.0.0:*                                   \nudp UNCONN 0      0      127.0.0.53%lo:53    0.0.0.0:*                                   \nudp UNCONN 0      0            0.0.0.0:34873 0.0.0.0:*                                   \nudp UNCONN 0      0              [::1]:323      [::]:*                                   \nudp UNCONN 0      0               [::]:58011    [::]:*                                   \nudp UNCONN 0      0               [::]:5353     [::]:*                                   \ntcp LISTEN 0      32         127.0.0.1:5900  0.0.0.0:* users:((\"x11vnc\",pid=111173,fd=8))\ntcp LISTEN 0      511          0.0.0.0:80    0.0.0.0:*                                   \ntcp LISTEN 0      2048       127.0.0.1:8081  0.0.0.0:*                                   \ntcp LISTEN 0      2048       127.0.0.1:6100  0.0.0.0:*                                   \ntcp LISTEN 0      4096   127.0.0.53%lo:53    0.0.0.0:*                                   \ntcp LISTEN 0      128          0.0.0.0:22    0.0.0.0:*                                   \ntcp LISTEN 0      128        127.0.0.1:631   0.0.0.0:*                                   \ntcp LISTEN 0      2048       127.0.0.1:8088  0.0.0.0:*                                   \ntcp LISTEN 0      244        127.0.0.1:5432  0.0.0.0:*                                   \ntcp LISTEN 0      32             [::1]:5900     [::]:* users:((\"x11vnc\",pid=111173,fd=9))\ntcp LISTEN 0      128             [::]:22       [::]:*                                   \ntcp LISTEN 0      128            [::1]:631      [::]:*"
+  },
+  "listeners": [
+    {
+      "local": "127.0.0.1:323",
+      "pid": null,
+      "process": null,
+      "raw": "udp UNCONN 0      0          127.0.0.1:323   0.0.0.0:*"
+    },
+    {
+      "local": "0.0.0.0:5353",
+      "pid": null,
+      "process": null,
+      "raw": "udp UNCONN 0      0            0.0.0.0:5353  0.0.0.0:*"
+    },
+    {
+      "local": "127.0.0.53%lo:53",
+      "pid": null,
+      "process": null,
+      "raw": "udp UNCONN 0      0      127.0.0.53%lo:53    0.0.0.0:*"
+    },
+    {
+      "local": "0.0.0.0:34873",
+      "pid": null,
+      "process": null,
+      "raw": "udp UNCONN 0      0            0.0.0.0:34873 0.0.0.0:*"
+    },
+    {
+      "local": "[::1]:323",
+      "pid": null,
+      "process": null,
+      "raw": "udp UNCONN 0      0              [::1]:323      [::]:*"
+    },
+    {
+      "local": "[::]:58011",
+      "pid": null,
+      "process": null,
+      "raw": "udp UNCONN 0      0               [::]:58011    [::]:*"
+    },
+    {
+      "local": "[::]:5353",
+      "pid": null,
+      "process": null,
+      "raw": "udp UNCONN 0      0               [::]:5353     [::]:*"
+    },
+    {
+      "local": "127.0.0.1:5900",
+      "pid": 111173,
+      "process": null,
+      "raw": "tcp LISTEN 0      32         127.0.0.1:5900  0.0.0.0:* users:((\"x11vnc\",pid=111173,fd=8))"
+    },
+    {
+      "local": "0.0.0.0:80",
+      "pid": null,
+      "process": null,
+      "raw": "tcp LISTEN 0      511          0.0.0.0:80    0.0.0.0:*"
+    },
+    {
+      "local": "127.0.0.1:8081",
+      "pid": null,
+      "process": null,
+      "raw": "tcp LISTEN 0      2048       127.0.0.1:8081  0.0.0.0:*"
+    },
+    {
+      "local": "127.0.0.1:6100",
+      "pid": null,
+      "process": null,
+      "raw": "tcp LISTEN 0      2048       127.0.0.1:6100  0.0.0.0:*"
+    },
+    {
+      "local": "127.0.0.53%lo:53",
+      "pid": null,
+      "process": null,
+      "raw": "tcp LISTEN 0      4096   127.0.0.53%lo:53    0.0.0.0:*"
+    },
+    {
+      "local": "0.0.0.0:22",
+      "pid": null,
+      "process": null,
+      "raw": "tcp LISTEN 0      128          0.0.0.0:22    0.0.0.0:*"
+    },
+    {
+      "local": "127.0.0.1:631",
+      "pid": null,
+      "process": null,
+      "raw": "tcp LISTEN 0      128        127.0.0.1:631   0.0.0.0:*"
+    },
+    {
+      "local": "127.0.0.1:8088",
+      "pid": null,
+      "process": null,
+      "raw": "tcp LISTEN 0      2048       127.0.0.1:8088  0.0.0.0:*"
+    },
+    {
+      "local": "127.0.0.1:5432",
+      "pid": null,
+      "process": null,
+      "raw": "tcp LISTEN 0      244        127.0.0.1:5432  0.0.0.0:*"
+    },
+    {
+      "local": "[::1]:5900",
+      "pid": 111173,
+      "process": null,
+      "raw": "tcp LISTEN 0      32             [::1]:5900     [::]:* users:((\"x11vnc\",pid=111173,fd=9))"
+    },
+    {
+      "local": "[::]:22",
+      "pid": null,
+      "process": null,
+      "raw": "tcp LISTEN 0      128             [::]:22       [::]:*"
+    },
+    {
+      "local": "[::1]:631",
+      "pid": null,
+      "process": null,
+      "raw": "tcp LISTEN 0      128            [::1]:631      [::]:*"
+    }
+  ],
+  "apis": [],
+  "errors": [
+    "nginx -T failed"
+  ]
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Invoice {{InvoiceNumber}}</title>
+<style>
+@page { size: A4; margin: 10mm; }
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Inter,Arial,Helvetica,sans-serif;color:#111;margin:0}
+.wrapper{max-width:190mm;margin:0 auto}
+.header{display:flex;align-items:center;gap:12px;border-bottom:2px solid #222;padding-bottom:10px}
+.left{display:flex;align-items:center;gap:10px}
+.client-logo{width:42mm;height:18mm;object-fit:contain;background:#f4f4f4;border:1px solid #ddd}
+.title{flex:1;text-align:center}
+.title h1{font-size:20pt;margin:0 0 4px;letter-spacing:0.2px}
+.meta{font-size:10.5pt;color:#333}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.env-badge{font-size:9.5pt;padding:4px 10px;border-radius:14px;border:1px solid #e5e5e5;color:#d97706;background:#fff}
+.di-logo{width:28mm;height:auto}
+
+.info-row{display:flex;gap:10mm;margin:10mm 0 6mm;align-items:stretch}
+.col{flex:1;display:flex}
+.card{border:1px solid #e5e5e5;border-radius:8px;padding:10px;background:#fff;display:flex;flex-direction:column;width:100%}
+.card h3{margin:0 0 8px;font-size:12pt}
+.card .row{display:grid;grid-template-columns:30mm 1fr;gap:6px;font-size:10pt;margin:2px 0}
+.card .row .label{color:#6b7280;text-transform:uppercase;letter-spacing:0.2px}
+.card .row div{overflow-wrap:anywhere}
+
+.items{width:100%;border-collapse:collapse;font-size:10pt}
+.items thead th{background:#0b5;color:#fff;text-align:left;padding:7px 6px;border-right:1px solid rgba(255,255,255,0.4)}
+.items thead th:last-child{border-right:none}
+.items tbody td{border-bottom:1px solid #eee;padding:6px 6px;vertical-align:top}
+.right-col{text-align:right}
+.center{text-align:center}
+
+.layout{display:grid;grid-template-columns:1fr 55mm;gap:10mm;margin-top:10mm}
+.totals{border:1px solid #e5e5e5;border-radius:8px;padding:10px}
+.totals table{width:100%;border-collapse:collapse;font-size:10.5pt}
+.totals td{padding:6px 4px;border-bottom:1px dashed #e5e5e5}
+.totals tr:last-child td{border-bottom:none}
+.grand td{font-weight:800;font-size:12pt;background:#f8fafc;padding:8px 6px;border-radius:6px}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:6px}
+.note{font-size:9.5pt;color:#555;margin-top:4px;text-align:center}
+.footer{border-top:2px solid #222;margin-top:12mm;padding-top:6mm;font-size:9.5pt;color:#333;display:flex;justify-content:space-between;align-items:center}
+.ad{color:#0b5;font-weight:600}
+.small{font-size:9pt;color:#666}
+.qr{width:1in;height:1in;border:2px solid #111}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="left">
+      <img src="../assets/client-logo.png" alt="Client Logo" class="client-logo">
+    </div>
+    <div class="title">
+      <h1>SALES TAX INVOICE</h1>
+      <div class="meta">Invoice No: {{InvoiceNumber}} • Date: {{InvoiceDate}} • Mode: {{Environment}}</div>
+    </div>
+    <div class="right">
+      <div class="env-badge">{{Environment}}</div>
+      <img src="../assets/fbr-di-logo.png" class="di-logo" alt="FBR DI">
+    </div>
+  </div>
+
+  <div class="info-row">
+    <div class="col">
+      <div class="card">
+        <h3>Seller</h3>
+        <div class="row"><div class="label">Business</div><div>{{SellerBusinessName}}</div></div>
+        <div class="row"><div class="label">NTN/CNIC</div><div>{{SellerNTNCNIC}}</div></div>
+        <div class="row"><div class="label">Province</div><div>{{SellerProvince}}</div></div>
+        <div class="row"><div class="label">Address</div><div>{{SellerAddress}}</div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Buyer</h3>
+        <div class="row"><div class="label">Business</div><div>{{BuyerBusinessName}}</div></div>
+        <div class="row"><div class="label">Reg. Type</div><div>{{BuyerRegistrationType}}</div></div>
+        <div class="row"><div class="label">NTN/CNIC</div><div>{{BuyerNTNCNIC}}</div></div>
+        <div class="row"><div class="label">Province</div><div>{{BuyerProvince}}</div></div>
+        <div class="row"><div class="label">Address</div><div>{{BuyerAddress}}</div></div>
+      </div>
+    </div>
+  </div>
+
+  <table class="items">
+    <thead>
+      <tr>
+        <th style="width:8mm" class="center">#</th>
+        <th style="width:26mm">HS Code</th>
+        <th>Description</th>
+        <th style="width:18mm" class="center">UOM</th>
+        <th style="width:18mm" class="center">Rate</th>
+        <th style="width:18mm" class="right-col">Qty</th>
+        <th style="width:24mm" class="right-col">Value Excl. ST</th>
+        <th style="width:20mm" class="right-col">ST</th>
+        <th style="width:20mm" class="right-col">STS/WHT</th>
+        <th style="width:20mm" class="right-col">FED</th>
+        <th style="width:24mm" class="right-col">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#Items}}
+      <tr>
+        <td class="center">{{Index}}</td>
+        <td>{{HSCode}}</td>
+        <td>{{ProductDescription}}</td>
+        <td class="center">{{UOM}}</td>
+        <td class="center">{{Rate}}</td>
+        <td class="right-col">{{Quantity}}</td>
+        <td class="right-col">{{ValueSalesExcludingST}}</td>
+        <td class="right-col">{{SalesTaxApplicable}}</td>
+        <td class="right-col">{{SalesTaxWithheldAtSource}}</td>
+        <td class="right-col">{{FEDPayable}}</td>
+        <td class="right-col">{{LineTotal}}</td>
+      </tr>
+      {{/Items}}
+    </tbody>
+  </table>
+
+  <div class="layout">
+    <div class="totals">
+      <table>
+        <tr><td>Subtotal (Excl. ST)</td><td class="right-col">{{SubtotalExclST}}</td></tr>
+        <tr><td>Sales Tax</td><td class="right-col">{{TotalSalesTax}}</td></tr>
+        <tr><td>ST Withheld</td><td class="right-col">{{TotalSTWithheld}}</td></tr>
+        <tr><td>FED</td><td class="right-col">{{TotalFED}}</td></tr>
+        <tr class="grand"><td>Grand Total</td><td class="right-col">{{GrandTotal}}</td></tr>
+      </table>
+      <div class="small">Invoice Type: {{InvoiceType}} • Ref#: {{InvoiceRefNo}}</div>
+    </div>
+    <div class="qrbox">
+      <div class="qr">{{QR}}</div>
+      <div class="note">Scan to verify with FBR</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="small">Powered by ARM • {{BusinessTagline}}</div>
+    <div class="ad">{{FooterAdText}}</div>
+  </div>
+</div>
+</body>
+</html>

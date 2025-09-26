@@ -1,0 +1,217 @@
+$ hostname -f || hostname
+tax
+
+[rc=0]
+
+$ uname -a
+Linux tax 5.15.0-88-generic #98-Ubuntu SMP Mon Oct 2 15:18:56 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+
+[rc=0]
+
+$ cat /etc/os-release || lsb_release -a
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+
+[rc=0]
+
+$ uptime -p || uptime
+up 2 days, 23 hours, 15 minutes
+
+[rc=0]
+
+$ whoami
+administrator
+
+[rc=0]
+
+$ id
+uid=1000(administrator) gid=1000(administrator) groups=1000(administrator),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),110(lxd)
+
+[rc=0]
+
+$ command -v nginx || which nginx || echo 'not-found'
+/usr/sbin/nginx
+
+[rc=0]
+
+$ nginx -v 2>&1
+nginx version: nginx/1.18.0 (Ubuntu)
+
+[rc=0]
+
+$ nginx -V 2>&1
+nginx version: nginx/1.18.0 (Ubuntu)
+built with OpenSSL 3.0.2 15 Mar 2022
+TLS SNI support enabled
+configure arguments: --with-cc-opt='-g -O2 -ffile-prefix-map=/build/nginx-aSXKE0/nginx-1.18.0=. -flto=auto -ffat-lto-objects -flto=auto -ffat-lto-objects -fstack-protector-strong -Wformat -Werror=format-security -fPIC -Wdate-time -D_FORTIFY_SOURCE=2' --with-ld-opt='-Wl,-Bsymbolic-functions -flto=auto -ffat-lto-objects -flto=auto -Wl,-z,relro -Wl,-z,now -fPIC' --prefix=/usr/share/nginx --conf-path=/etc/nginx/nginx.conf --http-log-path=/var/log/nginx/access.log --error-log-path=/var/log/nginx/error.log --lock-path=/var/lock/nginx.lock --pid-path=/run/nginx.pid --modules-path=/usr/lib/nginx/modules --http-client-body-temp-path=/var/lib/nginx/body --http-fastcgi-temp-path=/var/lib/nginx/fastcgi --http-proxy-temp-path=/var/lib/nginx/proxy --http-scgi-temp-path=/var/lib/nginx/scgi --http-uwsgi-temp-path=/var/lib/nginx/uwsgi --with-compat --with-debug --with-pcre-jit --with-http_ssl_module --with-http_stub_status_module --with-http_realip_module --with-http_auth_request_module --with-http_v2_module --with-http_dav_module --with-http_slice_module --with-threads --add-dynamic-module=/build/nginx-aSXKE0/nginx-1.18.0/debian/modules/http-geoip2 --with-http_addition_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_sub_module
+
+[rc=0]
+
+$ (sudo) nginx -T 2>&1
+[rc=255]
+
+$ ls -la /etc/nginx || true
+total 80
+drwxr-xr-x   8 root root  4096 Sep 23 00:15 .
+drwxr-xr-x 152 root root 12288 Sep 24 01:08 ..
+drwxr-xr-x   2 root root  4096 Aug 22 17:46 conf.d
+-rw-r--r--   1 root root  1125 May 30  2023 fastcgi.conf
+-rw-r--r--   1 root root  1055 May 30  2023 fastcgi_params
+-rw-r--r--   1 root root  2837 May 30  2023 koi-utf
+-rw-r--r--   1 root root  2223 May 30  2023 koi-win
+-rw-r--r--   1 root root  3957 May 30  2023 mime.types
+drwxr-xr-x   2 root root  4096 Aug 22 17:46 modules-available
+drwxr-xr-x   2 root root  4096 Sep 23 00:15 modules-enabled
+-rw-r--r--   1 root root  1447 May 30  2023 nginx.conf
+-rw-r--r--   1 root root   180 May 30  2023 proxy_params
+-rw-r--r--   1 root root   636 May 30  2023 scgi_params
+drwxr-xr-x   2 root root  4096 Sep 25 20:16 sites-available
+drwxr-xr-x   2 root root  4096 Sep 24 02:36 sites-enabled
+drwxr-xr-x   2 root root  4096 Sep 23 00:15 snippets
+-rw-r--r--   1 root root   664 May 30  2023 uwsgi_params
+-rw-r--r--   1 root root  3071 May 30  2023 win-utf
+
+[rc=0]
+
+$ ls -la /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null || true
+/etc/nginx/conf.d:
+total 8
+drwxr-xr-x 2 root root 4096 Aug 22 17:46 .
+drwxr-xr-x 8 root root 4096 Sep 23 00:15 ..
+
+/etc/nginx/sites-enabled:
+total 8
+drwxr-xr-x 2 root root 4096 Sep 24 02:36 .
+drwxr-xr-x 8 root root 4096 Sep 23 00:15 ..
+lrwxrwxrwx 1 root root   35 Sep 23 14:25 di-admin -> /etc/nginx/sites-available/di-admin
+
+[rc=0]
+
+$ grep -RIn --include=*.conf -E 'server_name|listen|proxy_pass|root|upstream|location' /etc/nginx 2>/dev/null || true
+/etc/nginx/nginx.conf:22:	# server_names_hash_bucket_size 64;
+/etc/nginx/nginx.conf:23:	# server_name_in_redirect off;
+/etc/nginx/nginx.conf:73:#		listen     localhost:110;
+/etc/nginx/nginx.conf:79:#		listen     localhost:143;
+/etc/nginx/fastcgi.conf:2:fastcgi_param  SCRIPT_FILENAME    $document_root$fastcgi_script_name;
+/etc/nginx/fastcgi.conf:11:fastcgi_param  DOCUMENT_ROOT      $document_root;
+/etc/nginx/fastcgi.conf:24:fastcgi_param  SERVER_NAME        $server_name;
+
+[rc=0]
+
+$ tar czf /tmp/nginx_conf_1758819087.tar.gz -C / etc/nginx 2>/dev/null || sudo tar czf /tmp/nginx_conf_1758819087.tar.gz -C / etc/nginx
+[rc=0]
+
+$ chmod 0644 /tmp/nginx_conf_1758819087.tar.gz || true
+[rc=0]
+
+$ ps auxww | grep -E '[n]ginx|[n]ode|[p]m2|[g]unicorn|[u]vicorn|[u]wsgi|[j]ava|[d]ocker|[g]o |[p]hp-fpm|[o]penresty|[d]aphne|[h]aproxy|[r]uby' || true
+www-data 1172034  0.2  2.0 260324 82556 ?        Ssl  13:17   1:22 /opt/arm-di/api/venv/bin/python3 /opt/arm-di/api/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8081
+root     1173037  0.0  0.1  55336  5828 ?        Ss   13:20   0:00 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;
+www-data 1176898  0.2  1.8 258624 73932 ?        Ssl  16:28   0:38 /opt/arm-cp/.venv/bin/python3 /opt/arm-cp/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8088
+www-data 1181329  0.2  1.8 185152 74660 ?        Ssl  19:21   0:18 /opt/arm-hub/.venv/bin/python3 /opt/arm-hub/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 6100
+www-data 1182578  0.0  0.1  56020  5660 ?        S    20:16   0:00 nginx: worker process
+www-data 1182579  0.0  0.1  56020  5660 ?        S    20:16   0:00 nginx: worker process
+
+[rc=0]
+
+$ ss -tulpnH 2>/dev/null || netstat -tulpn 2>/dev/null || true
+udp UNCONN 0      0          127.0.0.1:323   0.0.0.0:*                                   
+udp UNCONN 0      0            0.0.0.0:5353  0.0.0.0:*                                   
+udp UNCONN 0      0      127.0.0.53%lo:53    0.0.0.0:*                                   
+udp UNCONN 0      0            0.0.0.0:34873 0.0.0.0:*                                   
+udp UNCONN 0      0              [::1]:323      [::]:*                                   
+udp UNCONN 0      0               [::]:58011    [::]:*                                   
+udp UNCONN 0      0               [::]:5353     [::]:*                                   
+tcp LISTEN 0      32         127.0.0.1:5900  0.0.0.0:* users:(("x11vnc",pid=111173,fd=8))
+tcp LISTEN 0      511          0.0.0.0:80    0.0.0.0:*                                   
+tcp LISTEN 0      2048       127.0.0.1:8081  0.0.0.0:*                                   
+tcp LISTEN 0      2048       127.0.0.1:6100  0.0.0.0:*                                   
+tcp LISTEN 0      4096   127.0.0.53%lo:53    0.0.0.0:*                                   
+tcp LISTEN 0      128          0.0.0.0:22    0.0.0.0:*                                   
+tcp LISTEN 0      128        127.0.0.1:631   0.0.0.0:*                                   
+tcp LISTEN 0      2048       127.0.0.1:8088  0.0.0.0:*                                   
+tcp LISTEN 0      244        127.0.0.1:5432  0.0.0.0:*                                   
+tcp LISTEN 0      32             [::1]:5900     [::]:* users:(("x11vnc",pid=111173,fd=9))
+tcp LISTEN 0      128             [::]:22       [::]:*                                   
+tcp LISTEN 0      128            [::1]:631      [::]:*                                   
+
+[rc=0]
+
+$ lsof -i -P -n | grep LISTEN || true
+x11vnc  111173 administrator    8u  IPv4 271328      0t0  TCP 127.0.0.1:5900 (LISTEN)
+x11vnc  111173 administrator    9u  IPv6 271332      0t0  TCP [::1]:5900 (LISTEN)
+
+[rc=0]
+
+$ systemctl is-active nginx || true
+active
+
+[rc=0]
+
+$ systemctl status nginx 2>&1 || service nginx status 2>&1 || true
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)
+     Active: active (running) since Thu 2025-09-25 13:20:46 PKT; 8h ago
+       Docs: man:nginx(8)
+    Process: 1182577 ExecReload=/usr/sbin/nginx -g daemon on; master_process on; -s reload (code=exited, status=0/SUCCESS)
+   Main PID: 1173037 (nginx)
+      Tasks: 3 (limit: 4558)
+     Memory: 6.4M
+        CPU: 683ms
+     CGroup: /system.slice/nginx.service
+             ├─1173037 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─1182578 "nginx: worker process" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ""
+             └─1182579 "nginx: worker process" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ""
+
+Sep 25 18:18:08 tax systemd[1]: Reloading A high performance web server and a reverse proxy server...
+Sep 25 18:18:08 tax systemd[1]: Reloaded A high performance web server and a reverse proxy server.
+Sep 25 19:08:12 tax systemd[1]: Reloading A high performance web server and a reverse proxy server...
+Sep 25 19:08:12 tax systemd[1]: Reloaded A high performance web server and a reverse proxy server.
+Sep 25 19:14:04 tax systemd[1]: Reloading A high performance web server and a reverse proxy server...
+Sep 25 19:14:04 tax systemd[1]: Reloaded A high performance web server and a reverse proxy server.
+Sep 25 19:38:27 tax systemd[1]: Reloading A high performance web server and a reverse proxy server...
+Sep 25 19:38:27 tax systemd[1]: Reloaded A high performance web server and a reverse proxy server.
+Sep 25 20:16:04 tax systemd[1]: Reloading A high performance web server and a reverse proxy server...
+Sep 25 20:16:04 tax systemd[1]: Reloaded A high performance web server and a reverse proxy server.
+
+[rc=0]
+
+$ systemctl list-units --type=service | grep -Ei '(nginx|gunicorn|uvicorn|node|pm2|uwsgi|docker|java|haproxy|php|supervisor)' || true
+  arm-di-api.service                                                                        loaded active running ARM DI API (Uvicorn)
+  kmod-static-nodes.service                                                                 loaded active exited  Create List of Static Device Nodes
+  nginx.service                                                                             loaded active running A high performance web server and a reverse proxy server
+  systemd-tmpfiles-setup-dev.service                                                        loaded active exited  Create Static Device Nodes in /dev
+
+[rc=0]
+
+$ pm2 ls || pm2 list || true
+bash: line 1: pm2: command not found
+bash: line 1: pm2: command not found
+
+[rc=0]
+
+$ supervisorctl status || true
+bash: line 1: supervisorctl: command not found
+
+[rc=0]
+
+$ docker ps --format 'table {{.ID}}	{{.Names}}	{{.Image}}	{{.Ports}}' || true
+bash: line 1: docker: command not found
+
+[rc=0]
+
+$ command -v curl || which curl || echo 'curl-not-found'
+/usr/bin/curl
+
+[rc=0]
+

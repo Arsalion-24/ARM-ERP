@@ -1,0 +1,127 @@
+<UserControl x:Class="ArmPos.App.Views.AccountingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="1100" MinHeight="750">
+  <Grid Margin="12">
+    <TabControl>
+      <TabItem Header="Chart of Accounts">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <Border Style="{StaticResource GlassCard}" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" Margin="8">
+              <Button Content="Add" Style="{StaticResource AccentButton}" Click="AddAccount_Click"/>
+              <Button Content="Save All" Margin="8,0,0,0" Style="{StaticResource AccentButton}" Click="SaveAccounts_Click"/>
+              <TextBlock Text="Search" Margin="16,0,6,0" VerticalAlignment="Center"/>
+              <TextBox Width="240" Text="{Binding CoaSearch, UpdateSourceTrigger=PropertyChanged}"/>
+              <Button Content="Reload" Margin="8,0,0,0" Style="{StaticResource AccentButton}" Click="ReloadAccounts_Click"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource GlassCard}" Grid.Row="1">
+            <DataGrid ItemsSource="{Binding Accounts}" AutoGenerateColumns="False" IsReadOnly="False" Margin="4">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Code" Binding="{Binding Code, Mode=TwoWay}" Width="120"/>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name, Mode=TwoWay}" Width="*"/>
+                <DataGridTemplateColumn Header="Type" Width="150">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <ComboBox ItemsSource="{Binding DataContext.AccountTypes, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectedItem="{Binding Type, Mode=TwoWay}"/>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridCheckBoxColumn Header="Cash" Binding="{Binding IsCash, Mode=TwoWay}" Width="80"/>
+                <DataGridTemplateColumn Header="Cash Flow" Width="160">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <ComboBox ItemsSource="{Binding DataContext.CashFlowClasses, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectedItem="{Binding CashFlowClass, Mode=TwoWay}"/>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Parent" Width="220">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <ComboBox ItemsSource="{Binding DataContext.Accounts, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectedValue="{Binding ParentId, Mode=TwoWay}" SelectedValuePath="Id" DisplayMemberPath="Name"/>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+              </DataGrid.Columns>
+            </DataGrid>
+          </Border>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Journals">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <Border Style="{StaticResource GlassCard}" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" Margin="8">
+              <TextBlock Text="From" VerticalAlignment="Center"/>
+              <DatePicker SelectedDate="{Binding From}" Margin="6,0,0,0"/>
+              <TextBlock Text="To" Margin="16,0,0,0" VerticalAlignment="Center"/>
+              <DatePicker SelectedDate="{Binding To}" Margin="6,0,0,0"/>
+              <Button Content="Load" Margin="16,0,0,0" Style="{StaticResource AccentButton}" Click="LoadJournals_Click"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource GlassCard}" Grid.Row="1" Margin="0,0,0,8">
+            <StackPanel Margin="8">
+              <TextBlock Text="New Journal" FontWeight="SemiBold"/>
+              <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
+                <TextBlock Text="Date" VerticalAlignment="Center"/>
+                <DatePicker SelectedDate="{Binding NewJournalDate}" Margin="6,0,12,0"/>
+                <TextBlock Text="RefType" VerticalAlignment="Center"/>
+                <TextBox Width="140" Margin="6,0,12,0" Text="{Binding NewJournalRefType}"/>
+                <TextBlock Text="RefId" VerticalAlignment="Center"/>
+                <TextBox Width="80" Margin="6,0,12,0" Text="{Binding NewJournalRefId}"/>
+                <TextBlock Text="Description" VerticalAlignment="Center"/>
+                <TextBox Width="280" Margin="6,0,12,0" Text="{Binding NewJournalDescription}"/>
+                <Button Content="Add Line" Style="{StaticResource AccentButton}" Click="AddJournalLine_Click"/>
+                <Button Content="Save" Margin="8,0,0,0" Style="{StaticResource AccentButton}" Click="SaveJournal_Click"/>
+              </StackPanel>
+              <DataGrid ItemsSource="{Binding NewJournalLines}" AutoGenerateColumns="False" IsReadOnly="False" Margin="0,0,0,8">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Header="Account" Width="300">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <ComboBox ItemsSource="{Binding DataContext.Accounts, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectedValue="{Binding AccountId, Mode=TwoWay}" SelectedValuePath="Id" DisplayMemberPath="Name"/>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Debit" Binding="{Binding Debit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="140"/>
+                  <DataGridTextColumn Header="Credit" Binding="{Binding Credit, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="140"/>
+                  <DataGridTextColumn Header="Memo" Binding="{Binding Memo, Mode=TwoWay}" Width="*"/>
+                </DataGrid.Columns>
+              </DataGrid>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource GlassCard}" Grid.Row="2">
+            <DataGrid x:Name="JournalsGrid" ItemsSource="{Binding Journals}" AutoGenerateColumns="False" IsReadOnly="True" Margin="4" SelectionChanged="JournalsGrid_SelectionChanged">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80"/>
+                <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="160"/>
+                <DataGridTextColumn Header="RefType" Binding="{Binding RefType}" Width="150"/>
+                <DataGridTextColumn Header="RefId" Binding="{Binding RefId}" Width="100"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
+              </DataGrid.Columns>
+            </DataGrid>
+          </Border>
+          <Border Style="{StaticResource GlassCard}" Grid.Row="3" Margin="0,8,0,0">
+            <DataGrid ItemsSource="{Binding JournalLines}" AutoGenerateColumns="False" IsReadOnly="True" Margin="4">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Account" Binding="{Binding AccountName}" Width="*"/>
+                <DataGridTextColumn Header="Debit" Binding="{Binding Debit}" Width="120"/>
+                <DataGridTextColumn Header="Credit" Binding="{Binding Credit}" Width="120"/>
+                <DataGridTextColumn Header="Memo" Binding="{Binding Memo}" Width="*"/>
+              </DataGrid.Columns>
+            </DataGrid>
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>
